@@ -2,12 +2,13 @@ import { Menu } from "lucide-react";
 import {
   Sheet,
   SheetContent,
+  SheetFooter,
   SheetHeader,
   SheetTitle,
   SheetTrigger,
 } from "../ui/sheet";
 import { FC, PropsWithChildren } from "react";
-import { ThemeToggle } from "../ThemeToggle";
+import { ThemeToggle } from "@/components";
 
 export const AsideMenu: FC<PropsWithChildren> = ({ children }) => {
   return (
@@ -17,12 +18,13 @@ export const AsideMenu: FC<PropsWithChildren> = ({ children }) => {
       </SheetTrigger>
       <SheetContent side="left" className="w-[300px] duration-150">
         <SheetHeader>
-          <div className="absolute bottom-4 right-4">
-            <ThemeToggle />
-          </div>
           <SheetTitle>Categories</SheetTitle>
         </SheetHeader>
         {children}
+        <SheetFooter className="flex-row justify-between">
+          <button className="text-zinc-600 dark:text-zinc-300">Log out</button>
+          <ThemeToggle />
+        </SheetFooter>
       </SheetContent>
     </Sheet>
   );
