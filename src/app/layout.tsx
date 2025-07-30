@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import { ThemeProvider } from "./theme-provider";
+import { ThemeProvider } from "../providers/theme-provider";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
 const geistSans = Geist({
@@ -15,7 +15,10 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "ContentLog",
+  title: {
+    template: "%s - ContentLog",
+    default: "",
+  },
   description: "Log your feelings",
 };
 
