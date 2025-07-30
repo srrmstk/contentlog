@@ -1,32 +1,26 @@
-import { AsideMenu } from "@/components/BurgerMenu";
-import Link from "next/link";
+"use client";
+
+import { AsideMenu, LinkSection } from "@/components";
+import { usePathname } from "next/navigation";
 import { FC, PropsWithChildren } from "react";
 
 const ContentLayout: FC<PropsWithChildren> = ({ children }) => {
-  const LinkSection: FC<{ link: string; title: string }> = ({
-    link,
-    title,
-  }) => {
-    return (
-      <div className="mb-2">
-        <Link
-          className="text-zinc-600 hover:text-zinc-900 dark:text-zinc-300 dark:hover:text-zinc-100"
-          href={link}
-        >
-          {title}
-        </Link>
-      </div>
-    );
-  };
-
+  const pathname = usePathname();
+  console.log(pathname);
   return (
     <div className="flex">
       <AsideMenu>
         <nav className="p-4">
-          <LinkSection link="/" title="Music" />
-          <LinkSection link="/" title="Games" />
-          <LinkSection link="/" title="Movies" />
-          <LinkSection link="/" title="Books" />
+          <LinkSection
+            link="/"
+            title="Expressions"
+            isActive={pathname === "/home"}
+          />
+          <LinkSection
+            link="/"
+            title="Account"
+            isActive={pathname === "/account"}
+          />
         </nav>
       </AsideMenu>
       {children}

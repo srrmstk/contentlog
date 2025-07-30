@@ -1,3 +1,4 @@
+import { ThemeToggle } from "@/components";
 import { ROUTES } from "@/config/routes.config";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -9,6 +10,9 @@ export const metadata: Metadata = {
 export default function Root() {
   return (
     <div>
+      <div className="absolute z-50 top-4 right-4">
+        <ThemeToggle />
+      </div>
       <div className="relative isolate overflow-hidden px-6 lg:px-8 min-h-screen flex flex-col justify-center items-center">
         <div
           aria-hidden="true"

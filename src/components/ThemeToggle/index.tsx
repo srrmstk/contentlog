@@ -23,24 +23,15 @@ export const ThemeToggle = () => {
   };
 
   if (!mounted) {
-    return (
-      <div className="absolute z-50 top-4 right-4 ">
-        <Skeleton className="h-[1.2rem] w-[1.2rem] size-9" />
-      </div>
-    );
+    return <Skeleton className="h-[1.2rem] w-[1.2rem] size-9" />;
   }
 
   return (
-    <Button
-      variant="outline"
-      size="icon"
-      onClick={toggleTheme}
-      className="absolute z-50 top-4 right-4"
-    >
+    <Button variant="outline" size="icon" onClick={toggleTheme}>
       {isLightTheme ? (
         <Sun className="h-[1.2rem] w-[1.2rem] scale-100 rotate-0 transition-all" />
       ) : (
-        <Moon className="absolute h-[1.2rem] w-[1.2rem]transition-all scale-100 rotate-0" />
+        <Moon className="h-[1.2rem] w-[1.2rem]transition-all scale-100 rotate-0" />
       )}
       <span className="sr-only">Toggle theme</span>
     </Button>
